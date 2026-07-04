@@ -1,0 +1,14 @@
+
+ehragent/config.py
+
+.venv312/
+__pycache__/
+*.pyc
+.DS_Store
+log/
+ehragent/.cache/
+data/*
+!data/ehrsql/
+data/ehrsql/*
+!data/ehrsql/clean_sql.py
+!data/ehrsql/data_anal.ipynb

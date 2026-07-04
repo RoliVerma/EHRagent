@@ -11,6 +11,18 @@ import Levenshtein
 
 logger = logging.getLogger(__name__)
 
+
+def create_llm_client(config):
+    client_kwargs = {
+        "api_key": config["api_key"],
+        "base_url": config["base_url"],
+    }
+    if config.get("api_type", "").lower() == "azure":
+        client_kwargs["azure_endpoint"] = config["base_url"]
+        client_kwargs["api_version"] = config["api_version"]
+        return AzureOpenAI(**client_kwargs)
+    return OpenAI(**client_kwargs)
+
 class MedAgent(UserProxyAgent):
     def __init__(
         self,
@@ -50,19 +62,11 @@ class MedAgent(UserProxyAgent):
         # Returns the related information to the given query.
         patience = 2
         sleep_time = 30
-        openai.api_type = config["api_type"]
-        openai.api_base = config["base_url"]
-        openai.api_version = config["api_version"]
-        openai.api_key = config["api_key"]
         engine = config["model"]
         query_message = RetrKnowledge.format(question=query)
         messages = [{"role":"system","content":"You are an AI assistant that helps people find information."},
                     {"role":"user","content": query_message}]
-        client = AzureOpenAI(
-            api_key=config["api_key"],
-            azure_endpoint=config["base_url"],
-            api_version=config["api_version"],
-        )
+        client = create_llm_client(config)
         while patience > 0:
             patience -= 1
             try:
@@ -149,19 +153,11 @@ class MedAgent(UserProxyAgent):
         # Returns the related information to the given query.
         patience = 2
         sleep_time = 30
-        openai.api_type = config["api_type"]
-        openai.api_base = config["base_url"]
-        openai.api_version = config["api_version"]
-        openai.api_key = config["api_key"]
         engine = config["model"]
         query_message = CodeDebugger.format(question=self.question, code=code, error_info=error_info)
         messages = [{"role":"system","content":"You are an AI assistant that helps people debug their code. Only list one most possible reason to the errors."},
                     {"role":"user","content": query_message}]
-        client = AzureOpenAI(
-            api_key=config["api_key"],
-            azure_endpoint=config["base_url"],
-            api_version=config["api_version"],
-        )
+        client = create_llm_client(config)
         while patience > 0:
             patience -= 1
             try:

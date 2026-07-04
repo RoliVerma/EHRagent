@@ -46,11 +46,11 @@ def set_seed(seed):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--llm", type=str, default="<YOUR_LLM_NAME>")
+    parser.add_argument("--llm", type=str, default="gpt4o_primary")
     parser.add_argument("--num_questions", type=int, default=1)
     parser.add_argument("--dataset", type=str, default="mimic_iii")
-    parser.add_argument("--data_path", type=str, default="<YOUR_DATASET_PATH>")
-    parser.add_argument("--logs_path", type=str, default="<YOUR_LOGS_PATH>")
+    parser.add_argument("--data_path", type=str, default="//Users/roliverma/Documents/projects/ehragent_original/EhrAgent/data/")
+    parser.add_argument("--logs_path", type=str, default="//Users/roliverma/Documents/projects/ehragent_original/EhrAgent/log/")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--debug", action="store_true")
     parser.add_argument("--debug_id", type=str, default="521fd2885f51641a963f8d3e")
@@ -77,7 +77,8 @@ def main():
         is_termination_msg=lambda x: x.get("content", "") and x.get("content", "").rstrip().endswith("TERMINATE"),
         human_input_mode="NEVER",
         max_consecutive_auto_reply=10,
-        code_execution_config={"work_dir": "coding"},
+        # code_execution_config={"work_dir": "coding"},
+        code_execution_config={"work_dir": "coding", "use_docker": False},
         config_list=config_list,
     )
 
@@ -146,6 +147,7 @@ def main():
             logs_string = [str(e)]
         print(logs_string)
         file_directory = file_path.format(id=contents[i]['id'])
+        os.makedirs(os.path.dirname(file_directory), exist_ok=True)
         # f = open(file_directory, 'w')
         if type(answer) == list:
             answer = ', '.join(answer)

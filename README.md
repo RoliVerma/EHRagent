@@ -19,10 +19,10 @@ Our experiments are based on OpenAI API services. Please record your API keys an
 
 ### Setup
 
-See ``requirements.txt``. Packages with versions specified in ``requirements.txt`` are used to test the code. Other versions that are not fully tested may also work. We also kindly suggest the users to run this code with Python version: ``python>=3.9``. Install required libraries with the following command:
+See ``requirements.txt``. Packages with versions specified in ``requirements.txt`` are used to test the code. Other versions that are not fully tested may also work. The project depends on ``pyautogen==0.2.0``, so please use a Python version in the range ``>=3.9,<3.14``. Python 3.11 or 3.12 is recommended. On machines where ``pip3`` points to Python 3.14+, create or activate a supported interpreter first and install dependencies with:
 
 ```bash
-pip3 install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### Instructions
